@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI w jednej linii</title>
+<meta name="description" content="Animowany film o podstawach sztucznej inteligencji dla osób, które korzystają z niej w pracy. Ok. 6 minut.">
+<meta name="author" content="Mariusz Włodarczyk">
+<meta name="copyright" content="© 2026 Mariusz Włodarczyk">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="AI w jednej linii">
+<meta property="og:description" content="Animowany film o podstawach sztucznej inteligencji dla osób, które korzystają z niej w pracy. Ok. 6 minut.">
+<meta property="og:url" content="https://pyender.github.io/ai-w-jednej-linii/">
+<meta property="og:image" content="https://pyender.github.io/ai-w-jednej-linii/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#151515;--paper:#fdfcf7;--red:#cf3326;--soft:#5b5b55}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:.5px;font-weight:600}
+h1 span{display:block;height:4px;background:var(--ink);border-radius:2px;margin-top:6px;width:60%}
+.lang{border:2px solid var(--ink);border-radius:18px;padding:6px 14px;color:var(--ink);text-decoration:none;font-weight:700}
+.lang:hover{background:var(--ink);color:var(--paper)}
+.lead{color:var(--soft);font-size:17px;margin:14px 0 18px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#fff;border:3px solid var(--ink);border-radius:14px}
+h2{font-size:18px;margin:24px 0 6px}
+.hint{color:var(--soft);font-size:14px;margin:0 0 10px}
+ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+button{width:100%;text-align:left;font:inherit;font-size:15px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer}
+button b{display:inline-block;min-width:2.2em}
+button:hover,button.on{background:var(--ink);color:var(--paper)}
+footer{margin-top:28px;padding-top:14px;border-top:2px solid var(--ink);font-size:14px;color:var(--soft)}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>AI w jednej linii<span></span></h1>
+ <a class="lang" href="https://pyender.github.io/ai-in-one-line/" hreflang="en" lang="en">EN · English</a>
+</header>
+<p class="lead">Animowany film o podstawach sztucznej inteligencji dla osób, które korzystają z niej w pracy. Ok. 6 minut.</p>
+<video id="film" controls playsinline preload="metadata" poster="poster.jpg">
+ <source src="AI_w_jednej_linii_PL_1080p.mp4" type="video/mp4">
+ Twoja przeglądarka nie odtwarza tego wideo.
+</video>
+<h2>Sceny</h2>
+<p class="hint">Kliknij scenę, aby do niej przejść.</p>
+<ol id="scenes">
+ <li><button data-t="0"><b>1.</b> Linia tworzy świat <small>(0:00)</small></button></li>
+ <li><button data-t="21"><b>2.</b> Czym jest dzisiejsze AI? <small>(0:21)</small></button></li>
+ <li><button data-t="49"><b>3.</b> Tokeny <small>(0:49)</small></button></li>
+ <li><button data-t="77"><b>4.</b> Prompt, czyli polecenie <small>(1:17)</small></button></li>
+ <li><button data-t="113"><b>5.</b> Chatbot a agent <small>(1:53)</small></button></li>
+ <li><button data-t="163"><b>6.</b> Wywoływanie narzędzi <small>(2:43)</small></button></li>
+ <li><button data-t="191"><b>7.</b> RAG: najpierw znajdź, potem odpowiedz <small>(3:11)</small></button></li>
+ <li><button data-t="219"><b>8.</b> Okno kontekstu <small>(3:39)</small></button></li>
+ <li><button data-t="247"><b>9.</b> Piaskownica (sandbox) <small>(4:07)</small></button></li>
+ <li><button data-t="275"><b>10.</b> Halucynacje <small>(4:35)</small></button></li>
+ <li><button data-t="303"><b>11.</b> Dane i odpowiedzialność <small>(5:03)</small></button></li>
+ <li><button data-t="329"><b>12.</b> Podsumowanie <small>(5:29)</small></button></li>
+</ol>
+<footer>
+ <p>Koncepcja: Mariusz Włodarczyk · © 2026 Mariusz Włodarczyk. Wszelkie prawa zastrzeżone.</p>
+ <p>Inne wersje językowe, zmiany scen oraz licencja komercyjna — na zapytanie.</p>
+</footer>
+</main>
+<script>
+// Scene list: jump to a scene and highlight the one playing.
+const film=document.getElementById('film'),buttons=[...document.querySelectorAll('#scenes button')];
+buttons.forEach(b=>b.addEventListener('click',()=>{film.currentTime=+b.dataset.t;film.play()}));
+film.addEventListener('timeupdate',()=>{let i=0;buttons.forEach((b,j)=>{if(film.currentTime>=+b.dataset.t)i=j});buttons.forEach((b,j)=>b.classList.toggle('on',j===i))});
+</script>
+</body>
+</html>
